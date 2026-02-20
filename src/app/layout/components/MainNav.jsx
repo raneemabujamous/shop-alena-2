@@ -24,7 +24,7 @@ function NavLink({ to, label, active, className, ...props }) {
       to={to}
       className={clsx(LINK_BASE_CLASS, className)}
       style={{
-        fontSize: 14,
+        fontSize: 12,
         color: active ? '#d14b3a' : undefined,
       }}
       {...props}
@@ -36,12 +36,12 @@ function NavLink({ to, label, active, className, ...props }) {
 
 function Logo() {
   return (
-    <div className="flex-grow-1 d-flex justify-content-center">
+    <div className="flex-grow-1 d-flex justify-content-center position-absolute start-50 translate-middle-x" style={{ width: 'auto' }}>
       <Link
         to="/"
         className="text-decoration-none text-dark"
         style={{
-          fontSize: 34,
+          fontSize: 28,
           letterSpacing: 0.4,
           fontFamily:
             'ui-serif, "Iowan Old Style", "Palatino Linotype", Palatino, "Times New Roman", serif',
@@ -59,7 +59,7 @@ function DesktopNav() {
   const navLinks = getNavLinks(t);
 
   return (
-    <nav className="d-none d-lg-flex align-items-center gap-4">
+    <nav className="d-none d-lg-flex align-items-center gap-3" style={{ marginLeft: -10 }}>
       {navLinks.map((link) => {
         const { key, ...linkProps } = link;
         return <NavLink key={key} {...linkProps} />;
@@ -565,7 +565,7 @@ export function MainNav() {
               <DesktopActions onSearchClick={handleSearchClick} />
             </div>
 
-            <div className="d-flex d-lg-none align-items-center">
+            <div className="d-flex d-lg-none align-items-center flex-grow-1 justify-content-end">
               <MobileActions />
             </div>
           </div>

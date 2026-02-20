@@ -40,9 +40,15 @@ function AccordionHeader({ children, isOpen, onToggle }) {
       onClick={onToggle}
     >
       <h3
-        className="h5 mb-0 fw-bold"
+        className="h5 mb-0"
         style={{
+          fontFamily: 'Satoshi Variable, sans-serif',
+          fontWeight: 400,
+          fontStyle: 'normal',
           fontSize: 16,
+          lineHeight: '100%',
+          letterSpacing: '0%',
+          verticalAlign: 'middle',
           width: '100%',
         }}
       >
@@ -356,8 +362,8 @@ export function ProductDetails() {
   );
 
   return (
-    <div className="d-flex flex-column flex-md-row mt-5 px-4 px-md-0" style={{ gap: '32px' }}>
-      <div style={{ flex: '1 1 0', minWidth: 0, width: '100%', wordWrap: 'break-word', overflowWrap: 'break-word' }} className="w-100">
+    <div className="d-flex flex-column flex-md-row mt-5 px-4 px-md-0" style={{ gap: '32px', marginTop: 5 }}>
+      <div style={{ flex: '1 1 0', minWidth: 0, width: '100%', wordWrap: 'break-word', overflowWrap: 'break-word', paddingRight: '16px', marginTop: 20 }} className="w-100">
         <div style={{ paddingBottom: 20, marginBottom: 20, width: '100%' }}>
           <AccordionHeader
             isOpen={isMaterialDetailsOpen}
@@ -383,7 +389,17 @@ export function ProductDetails() {
             </div>
 
             <div>
-              <div className="mb-3 fw-bold" style={{ fontSize: 18 }}>
+              <div
+                className="mb-3"
+                style={{
+                  fontFamily: 'Satoshi Variable, sans-serif',
+                  fontWeight: 400,
+                  fontStyle: 'normal',
+                  fontSize: 16,
+                  lineHeight: '100%',
+                  letterSpacing: '0%',
+                }}
+              >
                 {t('product.fabricDetail')}
               </div>
 
@@ -412,7 +428,7 @@ export function ProductDetails() {
         </div>
       </div>
 
-      <div style={{ flex: '1 1 0', minWidth: 0, width: '100%', wordWrap: 'break-word', overflowWrap: 'break-word' }} className="w-100">
+      <div style={{ flex: '1 1 0', minWidth: 0, width: '100%', wordWrap: 'break-word', overflowWrap: 'break-word', paddingLeft: '16px', paddingRight: '16px', marginTop: 20 }} className="w-100">
         <div style={{ paddingBottom: 20, marginBottom: 20, width: '100%' }}>
           <AccordionHeader
             isOpen={isCleaningInstructionsOpen}
@@ -492,7 +508,7 @@ export function ProductDetails() {
         </div>
       </div>
 
-      <div style={{ flex: '1 1 0', minWidth: 0, width: '100%', wordWrap: 'break-word', overflowWrap: 'break-word' }} className="w-100">
+      <div style={{ flex: '1 1 0', minWidth: 0, width: '100%', wordWrap: 'break-word', overflowWrap: 'break-word', paddingLeft: '16px', marginTop: 20 }} className="w-100">
         <div style={{ paddingBottom: 20, marginBottom: 20, width: '100%' }}>
           <AccordionHeader isOpen={isDescriptionOpen} onToggle={() => setIsDescriptionOpen(!isDescriptionOpen)}>
             {t('product.description')}
