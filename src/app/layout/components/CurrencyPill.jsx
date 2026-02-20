@@ -2,7 +2,7 @@ import { useI18n } from '../../../shared/i18n/I18nProvider';
 
 function SaudiFlag() {
   return (
-    <svg width={20} height={14} viewBox="0 0 20 14" fill="none" aria-hidden="true" style={{ flexShrink: 0 }}>
+    <svg width={18} height={12} viewBox="0 0 20 14" fill="none" aria-hidden="true" style={{ flexShrink: 0 }}>
       <rect width="20" height="14" fill="#006C35" />
       <path d="M10 3.5L8.5 6h3L10 3.5z" fill="#fff" />
       <path d="M8.5 6L10 8.5 11.5 6H8.5z" fill="#fff" />
@@ -21,8 +21,8 @@ function SaudiFlag() {
 function IconChevron({ isRTL = false }) {
   return (
     <svg
-      width={16}
-      height={16}
+      width={14}
+      height={14}
       viewBox="0 0 24 24"
       fill="none"
       aria-hidden="true"
@@ -51,21 +51,21 @@ export function CurrencyPill() {
       type="button"
       className="btn p-0 border-0 d-flex align-items-center"
       style={{
-        height: 44,
-        padding: '0 12px',
-        borderRadius: 12,
+        height: 36,
+        padding: '0 8px',
+        borderRadius: 10,
         background: 'white',
         border: '1px solid #E9E9E9',
         boxShadow: '0 2px 8px rgba(0,0,0,0.08)',
-        gap: 10,
+        gap: 8,
       }}
     >
       <div
         className="d-flex align-items-center justify-content-center"
         style={{
-          width: 46,
-          height: 30,
-          borderRadius: 8,
+          width: 38,
+          height: 24,
+          borderRadius: 6,
           background: '#006C35',
         }}
       >
@@ -73,7 +73,7 @@ export function CurrencyPill() {
       </div>
       <span
         style={{
-          fontSize: 22,
+          fontSize: 18,
           fontWeight: 500,
           color: '#1f1f1f',
         }}

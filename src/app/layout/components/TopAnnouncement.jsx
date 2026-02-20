@@ -40,11 +40,11 @@ export function TopAnnouncement() {
       <style>
         {`
           .top-announcement-wrapper {
-            border-bottom: 1px solid #dee2e6;
+            border-bottom: none;
           }
           @media (max-width: 767.98px) {
             .top-announcement-wrapper {
-              border-bottom: none !important;
+              border-bottom: 1px solid #dee2e6 !important;
             }
           }
         `}

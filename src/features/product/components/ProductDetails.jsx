@@ -5,38 +5,56 @@ import whiteDressCloseup from '../../../assets/images/Products/white-dress-close
 
 function IconBleach() {
   return (
-    <svg width={18} height={18} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+    <svg width={20} height={20} viewBox="0 0 20 20" fill="none" aria-hidden="true">
+      {/* Triangle (outline) */}
       <path
-        d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"
+        d="M10 3.2L3.6 16.2H16.4L10 3.2Z"
         stroke="currentColor"
         strokeWidth="1.5"
         strokeLinecap="round"
         strokeLinejoin="round"
       />
-      <path d="M8 8l8 8M16 8l-8 8" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-    </svg>
-  );
-}
 
-function IconIron() {
-  return (
-    <svg width={18} height={18} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      {/* X (extends beyond triangle like Figma) */}
       <path
-        d="M4 6h16M4 6l-2 2M4 6l2 2M20 6l2 2M20 6l-2 2M6 10h12M6 14h12M8 18h8"
+        d="M2.8 4.6L17.2 19M17.2 4.6L2.8 19"
         stroke="currentColor"
         strokeWidth="1.5"
         strokeLinecap="round"
       />
-      <circle cx="12" cy="12" r="1.5" fill="currentColor" />
+    </svg>
+  );
+}
+function IconIron() {
+  return (
+    <svg width={20} height={20} viewBox="0 0 20 20" fill="none" aria-hidden="true">
+      {/* top short line */}
+      <path
+        d="M6.5 5.2H14.2"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+      />
+
+      {/* body + inner line */}
+      <path
+        d="M14.2 5.2V14.6H5.4
+           C4.6 14.6 4.0 14.0 4.0 13.2V12.1
+           C4.0 10.0 5.7 8.4 7.8 8.4H14.2"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
     </svg>
   );
 }
 
-function AccordionHeader({ children, isOpen, onToggle }) {
+function AccordionHeader({ children, isOpen, onToggle, hideBorder = false }) {
   return (
     <div
       className="d-flex align-items-center justify-content-between mb-3"
-      style={{ cursor: 'pointer', borderBottom: '1px solid #000', paddingBottom: 8 }}
+      style={{ cursor: 'pointer', borderBottom: hideBorder ? 'none' : '1px solid #000', paddingBottom: 8 }}
       onClick={onToggle}
     >
       <h3
@@ -362,9 +380,9 @@ export function ProductDetails() {
   );
 
   return (
-    <div className="d-flex flex-column flex-md-row mt-5 px-4 px-md-0" style={{ gap: '32px', marginTop: 5 }}>
-      <div style={{ flex: '1 1 0', minWidth: 0, width: '100%', wordWrap: 'break-word', overflowWrap: 'break-word', paddingRight: '16px', marginTop: 20 }} className="w-100">
-        <div style={{ paddingBottom: 20, marginBottom: 20, width: '100%' }}>
+    <div className="d-flex flex-column flex-md-row mt-5 px-4 px-md-0" style={{ gap: '16px', marginTop: 5 }}>
+      <div style={{ flex: '1 1 0', minWidth: 0, maxWidth: '400px', wordWrap: 'break-word', overflowWrap: 'break-word', paddingRight: '8px', marginTop: 20 }} className="w-100">
+        <div style={{ paddingBottom: 8, marginBottom: 8, width: '100%' }}>
           <AccordionHeader
             isOpen={isMaterialDetailsOpen}
             onToggle={() => setIsMaterialDetailsOpen(!isMaterialDetailsOpen)}
@@ -374,15 +392,15 @@ export function ProductDetails() {
 
         {isMaterialDetailsOpen && (
           <>
-            <div className="mb-4">
-              <div className="mb-3 fw-semibold" style={{ fontSize: 14 }}>
+            <div className="mb-2">
+              <div className="mb-1 fw-semibold" style={{ fontSize: 14 }}>
                 {t('product.stretch')}
               </div>
               <SegmentedSlider options={stretchOptions} value={stretch} onChange={setStretch} />
             </div>
 
-            <div className="mb-4">
-              <div className="mb-3 fw-semibold" style={{ fontSize: 14 }}>
+            <div className="mb-2">
+              <div className="mb-1 fw-semibold" style={{ fontSize: 14 }}>
                 {t('product.lining')}
               </div>
               <SegmentedSlider options={liningOptions} value={lining} onChange={setLining} />
@@ -428,8 +446,8 @@ export function ProductDetails() {
         </div>
       </div>
 
-      <div style={{ flex: '1 1 0', minWidth: 0, width: '100%', wordWrap: 'break-word', overflowWrap: 'break-word', paddingLeft: '16px', paddingRight: '16px', marginTop: 20 }} className="w-100">
-        <div style={{ paddingBottom: 20, marginBottom: 20, width: '100%' }}>
+      <div style={{ flex: '1 1 0', minWidth: 0, maxWidth: '400px', wordWrap: 'break-word', overflowWrap: 'break-word', paddingLeft: '8px', paddingRight: '8px', marginTop: 20 }} className="w-100">
+        <div style={{ paddingBottom: 8, marginBottom: 8, width: '100%' }}>
           <AccordionHeader
             isOpen={isCleaningInstructionsOpen}
             onToggle={() => setIsCleaningInstructionsOpen(!isCleaningInstructionsOpen)}
@@ -438,19 +456,19 @@ export function ProductDetails() {
           </AccordionHeader>
 
           {isCleaningInstructionsOpen && (
-            <div className="d-flex flex-column gap-3 mb-5">
-              <div className="d-flex align-items-center gap-2" style={{ borderBottom: '1px solid #e6e6e6', paddingBottom: 10 }}>
+            <div className="d-flex flex-column gap-2 mb-2">
+              <div className="d-flex align-items-center gap-2" style={{ borderBottom: '1px solid #e6e6e6', paddingBottom: 6 }}>
                 <IconBleach />
                 <span style={{ fontSize: 14 }}>{t('product.doNotUseBleach')}</span>
               </div>
-              <div className="d-flex align-items-center gap-2" style={{ borderBottom: '1px solid #e6e6e6', paddingBottom: 10 }}>
+              <div className="d-flex align-items-center gap-2" style={{ borderBottom: '1px solid #e6e6e6', paddingBottom: 6 }}>
                 <IconIron />
                 <span style={{ fontSize: 14 }}>{t('product.ironLowTemperature')}</span>
               </div>
             </div>
           )}
 
-          <div style={{ paddingTop: 20, marginTop: 20 }}>
+          <div style={{ paddingTop: 8, marginTop: 8 }}>
             <AccordionHeader
               isOpen={isFreeReplacementOpen}
               onToggle={() => setIsFreeReplacementOpen(!isFreeReplacementOpen)}
@@ -460,7 +478,7 @@ export function ProductDetails() {
 
             {isFreeReplacementOpen && (
               <>
-                <div className="mb-4" style={{ borderBottom: '1px solid #e6e6e6', paddingBottom: 10, overflow: 'hidden', width: '100%' }}>
+                <div className="mb-2" style={{ borderBottom: '1px solid #e6e6e6', paddingBottom: 6, overflow: 'hidden', width: '100%' }}>
                   <CenterToggle
                     leftLabel={t('product.saudiArabia')}
                     rightLabel={t('product.restOfTheWorld')}
@@ -469,13 +487,13 @@ export function ProductDetails() {
                   />
                 </div>
 
-                <ul className="list-unstyled mb-4" style={{ fontSize: 14, lineHeight: 1.8 }}>
-                  <li className="mb-2">• {t('product.returnPolicy1')}</li>
-                  <li className="mb-2">• {t('product.returnPolicy2')}</li>
-                  <li className="mb-2" style={{ borderBottom: '1px solid #e6e6e6', paddingBottom: 10 }}>• {t('product.returnPolicy3')}</li>
+                <ul className="list-unstyled mb-2" style={{ fontSize: 14, lineHeight: 1.8 }}>
+                  <li className="mb-1">• {t('product.returnPolicy1')}</li>
+                  <li className="mb-1">• {t('product.returnPolicy2')}</li>
+                  <li className="mb-1" style={{ borderBottom: '1px solid #e6e6e6', paddingBottom: 6 }}>• {t('product.returnPolicy3')}</li>
                 </ul>
 
-                <div className="mb-5">
+                <div className="mb-2">
                   <div className="fw-semibold mb-3" style={{ fontSize: 14 }}>
                     {t('product.deliveryTimes')}:
                   </div>
@@ -508,20 +526,20 @@ export function ProductDetails() {
         </div>
       </div>
 
-      <div style={{ flex: '1 1 0', minWidth: 0, width: '100%', wordWrap: 'break-word', overflowWrap: 'break-word', paddingLeft: '16px', marginTop: 20 }} className="w-100">
-        <div style={{ paddingBottom: 20, marginBottom: 20, width: '100%' }}>
+      <div style={{ flex: '1 1 0', minWidth: 0, maxWidth: '400px', wordWrap: 'break-word', overflowWrap: 'break-word', paddingLeft: '8px', marginTop: 20 }} className="w-100">
+        <div style={{ paddingBottom: 8, marginBottom: 8, width: '100%' }}>
           <AccordionHeader isOpen={isDescriptionOpen} onToggle={() => setIsDescriptionOpen(!isDescriptionOpen)}>
             {t('product.description')}
           </AccordionHeader>
 
           {isDescriptionOpen && (
-            <p className="mb-5" style={{ fontSize: 14, lineHeight: 1.6 }}>
+            <p className="mb-2" style={{ fontSize: 14, lineHeight: 1.6 }}>
               {description}
             </p>
           )}
 
-          <div style={{ borderTop: '1px solid #e6e6e6', paddingTop: 20, marginTop: 20 }}>
-            <AccordionHeader isOpen={isBuyTheLookOpen} onToggle={() => setIsBuyTheLookOpen(!isBuyTheLookOpen)}>
+          <div style={{ borderTop: '1px solid #e6e6e6', paddingTop: 8, marginTop: 8 }}>
+            <AccordionHeader isOpen={isBuyTheLookOpen} onToggle={() => setIsBuyTheLookOpen(!isBuyTheLookOpen)} hideBorder={true}>
               {t('product.buyTheLook')}
             </AccordionHeader>
 

@@ -548,8 +548,17 @@ export function MainNav() {
 
   return (
     <>
+      <style>
+        {`
+          @media (min-width: 992px) {
+            .main-nav-container {
+              margin-bottom: 1rem !important;
+            }
+          }
+        `}
+      </style>
       <div className="border-bottom bg-white">
-        <div className="container py-1  px-md-0" style={{ paddingBottom: '30px' }}>
+        <div className="container py-1 px-md-0 main-nav-container" style={{ paddingBottom: '30px' }}>
           <div className="d-flex align-items-center gap-3">
             <div className="d-none d-lg-flex align-items-center flex-grow-1">
               <DesktopNav />
