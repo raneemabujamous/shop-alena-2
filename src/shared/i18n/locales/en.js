@@ -109,7 +109,7 @@ export const en = {
     noProductsMatching: 'We couldn\'t find any products matching',
     tryDifferentKeywords: 'Try different keywords or browse our collection.',
     browseAllProducts: 'Browse All Products',
-    searchPlaceholder: 'Search for dresses, tops, styles, colors...',
+    searchPlaceholder: 'Search',
   },
   cart: {
     shoppingCart: 'Shopping Cart',

@@ -82,7 +82,7 @@ function MobileNavTrigger() {
   );
 }
 
-function MobileActions({ onSearchClick }) {
+function MobileActions() {
   const { getTotalItems } = useCart();
   const { t } = useI18n();
   const totalItems = getTotalItems();
@@ -91,18 +91,14 @@ function MobileActions({ onSearchClick }) {
     <div className="d-flex align-items-center gap-3">
       <Link
         to="/product"
-        className="text-decoration-none text-body d-flex align-items-center gap-2"
+        className="btn p-0 border-0 bg-transparent text-body d-flex align-items-center"
+        aria-label={t('common.account')}
       >
-        <span className="small">{t('common.account')}</span>
+        <svg width={20} height={20} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+          <circle cx="12" cy="7" r="4" />
+        </svg>
       </Link>
-      <button
-        className="btn p-0 border-0 bg-transparent text-body"
-        type="button"
-        aria-label={t('common.search')}
-        onClick={onSearchClick}
-      >
-        <IconSearch />
-      </button>
       <Link
         to="/cart"
         className="btn p-0 border-0 bg-transparent text-body position-relative d-flex align-items-center"
@@ -227,6 +223,85 @@ function IconClose() {
         strokeLinejoin="round"
       />
     </svg>
+  );
+}
+
+function IconCamera() {
+  return (
+    <svg width={20} height={20} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
+      <circle cx="12" cy="13" r="4" />
+    </svg>
+  );
+}
+
+function MobileSearchBar({ onSearch }) {
+  const [searchQuery, setSearchQuery] = useState('');
+  const navigate = useNavigate();
+  const { t } = useI18n();
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    if (searchQuery.trim()) {
+      onSearch(searchQuery.trim());
+      navigate(`/search?search=${encodeURIComponent(searchQuery.trim())}`);
+      setSearchQuery('');
+    }
+  };
+
+  const handleCameraClick = () => {
+    console.log('Camera clicked');
+  };
+
+  return (
+    <div className="d-lg-none border-top">
+      <div className=" py-2 ">
+        <form onSubmit={handleSubmit} className="d-flex align-items-center gap-2">
+          <div className="flex-grow-1 position-relative">
+            <input
+              type="text"
+              className="form-control"
+              placeholder={t('search.searchPlaceholder')}
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              style={{
+                height: 40,
+                fontSize: 14,
+                borderRadius: 8,
+                border: '1px solid #e0e0e0',
+                paddingLeft: 12,
+                paddingRight: 50,
+                background: '#ffffff',
+              }}
+            />
+            <div
+              className="position-absolute top-50 end-0 translate-middle-y d-flex align-items-center gap-2"
+              style={{
+                paddingRight: 12,
+              }}
+            >
+              <button
+                type="submit"
+                className="btn p-0 border-0 bg-transparent d-flex align-items-center"
+                style={{ color: '#666' }}
+                aria-label={t('common.search')}
+              >
+                <IconSearch />
+              </button>
+            </div>
+          </div>
+          <button
+            type="button"
+            className="btn p-0 border-0 bg-transparent d-flex align-items-center"
+            onClick={handleCameraClick}
+            style={{ color: '#666', flexShrink: 0 }}
+            aria-label="Camera search"
+          >
+            <IconCamera />
+          </button>
+        </form>
+      </div>
+    </div>
   );
 }
 
@@ -474,7 +549,7 @@ export function MainNav() {
   return (
     <>
       <div className="border-bottom bg-white">
-        <div className="container py-3">
+        <div className="container py-3 px-3 px-md-0">
           <div className="d-flex align-items-center gap-3">
             <div className="d-none d-lg-flex align-items-center flex-grow-1">
               <DesktopNav />
@@ -491,9 +566,11 @@ export function MainNav() {
             </div>
 
             <div className="d-flex d-lg-none align-items-center">
-              <MobileActions onSearchClick={handleSearchClick} />
+              <MobileActions />
             </div>
           </div>
+
+          <MobileSearchBar onSearch={handleSearch} />
 
           <MobileMenu />
         </div>

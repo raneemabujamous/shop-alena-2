@@ -307,8 +307,8 @@ export function ProductReviews({ reviews: initialReviews = [], averageRating: in
   return (
     <div className="py-4">
       <div className="d-flex flex-column flex-md-row align-items-start align-items-md-center justify-content-between gap-3 mb-5">
-        <div className="flex-grow-1">
-          <h3 className="mb-3 fw-bold" style={{ fontSize: 28, letterSpacing: '-0.02em' }}>
+        <div className="flex-grow-1 w-100">
+          <h3 className="mb-3 fw-bold text-center" style={{ fontSize: 28, letterSpacing: '-0.02em' }}>
             {t('reviews.customerReviews')}
           </h3>
           <div className="d-flex flex-wrap align-items-center gap-4">

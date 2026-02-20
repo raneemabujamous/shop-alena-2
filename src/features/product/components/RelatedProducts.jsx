@@ -2,6 +2,7 @@ import { useState, useRef, useEffect } from 'react';
 import { formatPrice } from '../utils/formatPrice';
 import { useMediaQuery } from '../../../shared/hooks/useMediaQuery';
 import { useI18n } from '../../../shared/i18n/I18nProvider';
+import whiteDressCloseup from '../../../assets/images/Products/white-dress-closeup.png';
 
 function scrollToIndexHelper(container, index, itemWidth) {
   if (!container) return;
@@ -15,33 +16,6 @@ function scrollToIndexHelper(container, index, itemWidth) {
   });
 }
 
-function IconChevronLeft() {
-  return (
-    <svg width={24} height={24} viewBox="0 0 24 24" fill="none" aria-hidden="true">
-      <path
-        d="M15 18l-6-6 6-6"
-        stroke="currentColor"
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
-
-function IconChevronRight() {
-  return (
-    <svg width={24} height={24} viewBox="0 0 24 24" fill="none" aria-hidden="true">
-      <path
-        d="M9 18l6-6-6-6"
-        stroke="currentColor"
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
 
 export function RelatedProducts({ related }) {
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -74,19 +48,9 @@ export function RelatedProducts({ related }) {
     setCurrentIndex(index);
   };
 
-  const handlePrev = () => {
-    if (currentIndex === 0) return;
-    const newIndex = Math.max(0, currentIndex - 1);
-    scrollToIndexLocal(newIndex);
-  };
-
   const handleNext = () => {
-    if (currentIndex >= maxIndex) {
-      scrollToIndexLocal(0);
-    } else {
-      const newIndex = Math.min(maxIndex, currentIndex + 1);
-      scrollToIndexLocal(newIndex);
-    }
+    const nextIndex = currentIndex >= maxIndex ? 0 : currentIndex + 1;
+    scrollToIndexLocal(nextIndex);
   };
 
   useEffect(() => {
@@ -119,7 +83,7 @@ export function RelatedProducts({ related }) {
   }, [maxIndex]);
 
   useEffect(() => {
-    if (isPaused || related.length <= itemsPerView || maxIndex <= 0) {
+    if (isPaused || related.length <= itemsPerView) {
       if (autoScrollIntervalRef.current) {
         clearInterval(autoScrollIntervalRef.current);
         autoScrollIntervalRef.current = null;
@@ -128,13 +92,7 @@ export function RelatedProducts({ related }) {
     }
 
     const scrollInterval = setInterval(() => {
-      setCurrentIndex((prevIndex) => {
-        const nextIndex = prevIndex >= maxIndex ? 0 : prevIndex + 1;
-        requestAnimationFrame(() => {
-          scrollToIndexLocal(nextIndex);
-        });
-        return nextIndex;
-      });
+      handleNext();
     }, 3000);
 
     autoScrollIntervalRef.current = scrollInterval;
@@ -145,52 +103,17 @@ export function RelatedProducts({ related }) {
         autoScrollIntervalRef.current = null;
       }
     };
-  }, [isPaused, maxIndex, itemsPerView, related.length]);
+  }, [isPaused, currentIndex, maxIndex, itemsPerView, related.length]);
 
   if (!related || related.length === 0) return null;
 
   return (
     <div className="position-relative">
-      <h2 className="mb-4 fw-bold" style={{ fontSize: 24 }}>
+      <h2 className="mb-4 fw-bold text-center" style={{ fontSize: 24 }}>
         {t('product.youMayAlsoLike')}
       </h2>
 
       <div className="position-relative">
-        <button
-          type="button"
-          onClick={handlePrev}
-          className="btn btn-light border position-absolute top-50 start-0 translate-middle-y d-flex align-items-center justify-content-center slider-nav-margin"
-          style={{
-            width: 44,
-            height: 44,
-            borderRadius: '50%',
-            zIndex: 10,
-            boxShadow: currentIndex === 0 ? 'none' : '0 2px 8px rgba(0,0,0,0.15)',
-            transition: 'all 0.2s ease',
-            background: currentIndex === 0 ? '#f5f5f5' : 'white',
-            opacity: currentIndex === 0 ? 0.5 : 1,
-            cursor: currentIndex === 0 ? 'not-allowed' : 'pointer',
-            pointerEvents: currentIndex === 0 ? 'none' : 'auto',
-          }}
-          onMouseEnter={(e) => {
-            if (currentIndex > 0) {
-              e.currentTarget.style.transform = 'translateY(-50%) scale(1.1)';
-              e.currentTarget.style.boxShadow = '0 4px 12px rgba(0,0,0,0.2)';
-              e.currentTarget.style.background = '#fff';
-            }
-          }}
-          onMouseLeave={(e) => {
-            if (currentIndex > 0) {
-              e.currentTarget.style.transform = 'translateY(-50%) scale(1)';
-              e.currentTarget.style.boxShadow = '0 2px 8px rgba(0,0,0,0.15)';
-              e.currentTarget.style.background = 'white';
-            }
-          }}
-          aria-label="Previous products"
-        >
-          <IconChevronLeft />
-        </button>
-
         <div
           ref={scrollContainerRef}
           className="d-flex gap-3 overflow-auto related-products-scroll"
@@ -210,8 +133,8 @@ export function RelatedProducts({ related }) {
                 <div
                   className="position-absolute top-0 start-0 m-2"
                   style={{
-                    background: '#d14b3a',
-                    color: 'white',
+                    background: 'white',
+                    color: 'black',
                     fontSize: 10,
                     fontWeight: 600,
                     padding: '4px 8px',
@@ -222,7 +145,7 @@ export function RelatedProducts({ related }) {
                   {t('product.newArrival')}
                 </div>
                 <img
-                  src={item.image}
+                  src={whiteDressCloseup}
                   alt={item.title}
                   loading="lazy"
                   decoding="async"
@@ -254,41 +177,6 @@ export function RelatedProducts({ related }) {
             </div>
           ))}
         </div>
-
-        <button
-          type="button"
-          onClick={handleNext}
-          className="btn btn-light border position-absolute top-50 end-0 translate-middle-y d-flex align-items-center justify-content-center slider-nav-margin"
-          style={{
-            width: 44,
-            height: 44,
-            borderRadius: '50%',
-            zIndex: 10,
-            boxShadow: currentIndex >= maxIndex ? 'none' : '0 2px 8px rgba(0,0,0,0.15)',
-            transition: 'all 0.2s ease',
-            background: currentIndex >= maxIndex ? '#f5f5f5' : 'white',
-            opacity: currentIndex >= maxIndex ? 0.5 : 1,
-            cursor: currentIndex >= maxIndex ? 'not-allowed' : 'pointer',
-            pointerEvents: currentIndex >= maxIndex ? 'none' : 'auto',
-          }}
-          onMouseEnter={(e) => {
-            if (currentIndex < maxIndex) {
-              e.currentTarget.style.transform = 'translateY(-50%) scale(1.1)';
-              e.currentTarget.style.boxShadow = '0 4px 12px rgba(0,0,0,0.2)';
-              e.currentTarget.style.background = '#fff';
-            }
-          }}
-          onMouseLeave={(e) => {
-            if (currentIndex < maxIndex) {
-              e.currentTarget.style.transform = 'translateY(-50%) scale(1)';
-              e.currentTarget.style.boxShadow = '0 2px 8px rgba(0,0,0,0.15)';
-              e.currentTarget.style.background = 'white';
-            }
-          }}
-          aria-label="Next products"
-        >
-          <IconChevronRight />
-        </button>
       </div>
     </div>
   );

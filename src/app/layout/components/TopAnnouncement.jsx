@@ -43,7 +43,7 @@ export function TopAnnouncement() {
           {t('product.forDiscount')} <span className="fw-semibold">NEW!</span>
         </div>
         <div
-          className="d-flex align-items-center  gap-3"
+          className="d-none d-md-flex align-items-center gap-3"
           style={{ width: 180 }}
         >
           <CurrencyPill />

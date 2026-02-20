@@ -1,8 +1,9 @@
-import { useState } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import { useProduct } from '../hooks/useProduct';
 import { formatPrice } from '../utils/formatPrice';
 import { useCart } from '../../../shared/hooks/useCart';
 import { useI18n } from '../../../shared/i18n/I18nProvider';
+import blackDressHero from '../../../assets/images/Products/black-dress-hero.jpg';
 
 function IconTag({ size = 18 }) {
   return (
@@ -23,6 +24,23 @@ function IconTag({ size = 18 }) {
   );
 }
 
+function IconChevronLeft() {
+  return (
+    <svg width={20} height={20} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M15 18l-6-6 6-6" />
+    </svg>
+  );
+}
+
+function IconChevronRight() {
+  return (
+    <svg width={20} height={20} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M9 18l6-6-6-6" />
+    </svg>
+  );
+}
+
+
 export function PurchasePanel() {
   const {
     product,
@@ -39,6 +57,8 @@ export function PurchasePanel() {
   const { addToCart } = useCart();
   const { t } = useI18n();
   const [selectedCity, setSelectedCity] = useState('Riyadh');
+  const [carouselIndex, setCarouselIndex] = useState(0);
+  const carouselRef = useRef(null);
 
   const sizes = selectedVariant?.sizes || product?.variants?.[0]?.sizes || [];
   
@@ -47,6 +67,48 @@ export function PurchasePanel() {
   const handleCityChange = (city) => {
     setSelectedCity(city);
   };
+
+  const displayedImages = Array.from({ length: 5 }, (_, index) => ({
+    id: `black-dress-${index + 1}`,
+    src: blackDressHero,
+    alt: 'Black Dress',
+  }));
+  const canScrollPrev = carouselIndex > 0;
+  const canScrollNext = carouselIndex < displayedImages.length - 1;
+
+  const handlePrev = () => {
+    if (canScrollPrev) {
+      setCarouselIndex((prev) => Math.max(0, prev - 1));
+      if (carouselRef.current) {
+        carouselRef.current.scrollBy({ left: -385, behavior: 'smooth' });
+      }
+    }
+  };
+
+  const handleNext = () => {
+    if (carouselRef.current) {
+      const currentScroll = carouselRef.current.scrollLeft;
+      const maxScroll = carouselRef.current.scrollWidth - carouselRef.current.clientWidth;
+      const itemWidth = 200;
+
+      if (currentScroll >= maxScroll - 10) {
+        setCarouselIndex(0);
+        carouselRef.current.scrollTo({ left: 0, behavior: 'smooth' });
+      } else {
+        const newIndex = carouselIndex + 1;
+        setCarouselIndex(newIndex);
+        carouselRef.current.scrollBy({ left: itemWidth, behavior: 'smooth' });
+      }
+    }
+  };
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      handleNext();
+    }, 3000);
+
+    return () => clearInterval(interval);
+  }, [carouselIndex]);
 
   const handleAddToCart = () => {
     if (!selectedSize || !selectedVariant) return;
@@ -216,52 +278,77 @@ export function PurchasePanel() {
         {t('product.addToCart')}
       </button>
 
-      <div className="d-flex" style={{ gap: 10 }}>
-        {imagesForSelectedVariant?.slice(0, 3).map((img) => {
-          const active = img.id === activeImageId;
-          return (
-            <button
-              key={img.id}
-              type="button"
-              onClick={() => setActiveImage(img.id)}
-              className="p-0 border-0 bg-transparent"
-              style={{
-                width: 150,
-                height: 180,
-                borderRadius: 8,
-                overflow: 'hidden',
-                outline: active ? '2px solid #2b74ff' : '1px solid #e6e6e6',
-                outlineOffset: 0,
-                transition: 'all 0.2s ease',
-                transform: active ? 'scale(1.02)' : 'scale(1)',
-              }}
-              onMouseEnter={(e) => {
-                if (!active) {
-                  e.currentTarget.style.outline = '2px solid #6c757d';
-                  e.currentTarget.style.transform = 'scale(1.05)';
-                }
-              }}
-              onMouseLeave={(e) => {
-                if (!active) {
-                  e.currentTarget.style.outline = '1px solid #e6e6e6';
-                  e.currentTarget.style.transform = 'scale(1)';
-                }
-              }}
-              aria-label="Select product image"
-            >
-              <img
-                src={img.src}
-                alt={img.alt}
-                style={{
-                  width: '100%',
-                  height: '100%',
-                  objectFit: 'cover',
-                  transition: 'transform 0.3s ease',
-                }}
-              />
-            </button>
-          );
-        })}
+      <div className="d-flex flex-column" style={{ gap: 16 }}>
+     
+
+        <div className="position-relative" style={{ padding: '16px 0' }}>
+          <div
+            ref={carouselRef}
+            className="d-flex carousel-scroll"
+            style={{
+              gap: 10,
+              overflowX: 'auto',
+              scrollSnapType: 'x mandatory',
+              scrollbarWidth: 'none',
+              msOverflowStyle: 'none',
+              maxWidth: '100%',
+            }}
+            onScroll={(e) => {
+              const scrollLeft = e.target.scrollLeft;
+              const itemWidth = 200;
+              const newIndex = Math.round(scrollLeft / itemWidth);
+              setCarouselIndex(newIndex);
+            }}
+          >
+            {displayedImages.map((img, index) => {
+              const isMiddle = index === carouselIndex + 1;
+              const isFirst = index === 0;
+              return (
+                <div
+                  key={img.id}
+                  className="position-relative"
+                  style={{
+                    width: 165,
+                    height: 195,
+                    borderRadius: 8,
+                    overflow: 'hidden',
+                    border: isMiddle ? '1px solid #2b74ff' : '1px solid #e6e6e6',
+                    flexShrink: 0,
+                    scrollSnapAlign: 'center',
+                    transition: 'border 0.2s ease',
+                  }}
+                >
+                  <img
+                    src={img.src}
+                    alt={img.alt}
+                    style={{
+                      width: '100%',
+                      height: '100%',
+                      objectFit: 'cover',
+                    }}
+                  />
+                  {isFirst && (
+                    <div
+                      className="position-absolute top-50 start-50 translate-middle d-flex align-items-center justify-content-center"
+                      style={{
+                        zIndex: 2,
+                      }}
+                    >
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+
+          <style>
+            {`
+              .carousel-scroll::-webkit-scrollbar {
+                display: none;
+              }
+            `}
+          </style>
+        </div>
       </div>
 
      
