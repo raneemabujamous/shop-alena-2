@@ -88,7 +88,7 @@ function MobileActions() {
   const totalItems = getTotalItems();
 
   return (
-    <div className="d-flex align-items-center gap-3">
+    <div className="d-flex align-items-center gap-3" >
       <Link
         to="/product"
         className="btn p-0 border-0 bg-transparent text-body d-flex align-items-center"
@@ -254,7 +254,7 @@ function MobileSearchBar({ onSearch }) {
   };
 
   return (
-    <div className="d-lg-none border-top">
+    <div className="d-lg-none border-top mt-2">
       <div className=" py-2 ">
         <form onSubmit={handleSubmit} className="d-flex align-items-center gap-2">
           <div className="flex-grow-1 position-relative">
@@ -268,7 +268,7 @@ function MobileSearchBar({ onSearch }) {
                 height: 40,
                 fontSize: 14,
                 borderRadius: 8,
-                border: '1px solid #e0e0e0',
+                border: '1px solid #000',
                 paddingLeft: 12,
                 paddingRight: 50,
                 background: '#ffffff',
@@ -283,7 +283,7 @@ function MobileSearchBar({ onSearch }) {
               <button
                 type="submit"
                 className="btn p-0 border-0 bg-transparent d-flex align-items-center"
-                style={{ color: '#666' }}
+                style={{ color: '#000' }}
                 aria-label={t('common.search')}
               >
                 <IconSearch />
@@ -294,7 +294,7 @@ function MobileSearchBar({ onSearch }) {
             type="button"
             className="btn p-0 border-0 bg-transparent d-flex align-items-center"
             onClick={handleCameraClick}
-            style={{ color: '#666', flexShrink: 0 }}
+            style={{ color: '#000', flexShrink: 0 }}
             aria-label="Camera search"
           >
             <IconCamera />
@@ -549,7 +549,7 @@ export function MainNav() {
   return (
     <>
       <div className="border-bottom bg-white">
-        <div className="container py-3 px-3 px-md-0">
+        <div className="container py-1  px-md-0" style={{ paddingBottom: '30px' }}>
           <div className="d-flex align-items-center gap-3">
             <div className="d-none d-lg-flex align-items-center flex-grow-1">
               <DesktopNav />

@@ -36,9 +36,22 @@ export function TopAnnouncement() {
   const { t } = useI18n();
 
   return (
-    <div className="border-bottom bg-white">
-      <div className="container d-flex align-items-center justify-content-between py-2">
-        <div className="d-none d-md-block" style={{ width: 180 }} />
+    <>
+      <style>
+        {`
+          .top-announcement-wrapper {
+            border-bottom: 1px solid #dee2e6;
+          }
+          @media (max-width: 767.98px) {
+            .top-announcement-wrapper {
+              border-bottom: none !important;
+            }
+          }
+        `}
+      </style>
+      <div className="bg-white top-announcement-wrapper">
+        <div className="container d-flex align-items-center justify-content-between py-2">
+          <div className="d-none d-md-block" style={{ width: 180 }} />
         <div className="text-center flex-grow-1 d-none d-md-block" style={{ fontSize: 13 }}>
           {t('product.forDiscount')} <span className="fw-semibold">NEW!</span>
         </div>
@@ -97,8 +110,9 @@ export function TopAnnouncement() {
             </ul>
           </div>
         </div>
+        </div>
       </div>
-    </div>
+    </>
   );
 }
 

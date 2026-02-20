@@ -98,20 +98,31 @@ export function ProductPage() {
         type="product"
         structuredData={structuredData}
       />
-      <div className="container py-4">
-        <Breadcrumb items={breadcrumbItems} />
-        <div className="row g-5 mb-5">
+      <style>
+        {`
+          @media (max-width: 991.98px) {
+            .purchase-panel-wrapper {
+              margin-top: 20px !important;
+            }
+          }
+        `}
+      </style>
+      <div className="container px-0 px-md-3 py-0 py-md-4">
+        <div className="px-3 px-md-0">
+          <Breadcrumb items={breadcrumbItems} />
+        </div>
+        <div className="row g-0 g-md-5 mb-5">
           <div className="col-12 col-lg-6">
             <ProductGallery />
           </div>
-          <div className="col-12 col-lg-5">
+          <div className="col-12 col-lg-5 px-3 px-md-3 purchase-panel-wrapper">
             <PurchasePanel />
           </div>
         </div>
-        <div className="mb-5">
+        <div className="mb-5 px-3 px-md-0">
           <ProductDetails />
         </div>
-        <div className="mb-5">
+        <div className="mb-5 px-3 px-md-0">
           <ProductReviews
             reviews={productMock.reviews || []}
             averageRating={
@@ -122,7 +133,7 @@ export function ProductPage() {
             totalReviews={productMock.reviews?.length || 0}
           />
         </div>
-        <div>
+        <div className="px-3 px-md-0">
           <RelatedProducts related={productMock.related} />
         </div>
       </div>

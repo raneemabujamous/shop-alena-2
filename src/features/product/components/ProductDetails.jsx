@@ -489,7 +489,7 @@ export function ProductDetails() {
                     ].map((row, idx) => (
                       <div
                         key={idx}
-                        className="d-flex flex-column flex-sm-row justify-content-between align-items-start align-items-sm-center gap-1"
+                        className="d-flex flex-row justify-content-between align-items-center gap-1"
                         style={{
                           padding: '12px 14px',
                           borderTop: idx === 0 ? 'none' : '1px solid #e6e6e6',

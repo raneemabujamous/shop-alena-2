@@ -154,12 +154,12 @@ export function ProductGallery() {
 
   return (
     <div className="position-relative">
-      <div className="mb-4 position-relative" style={{ width: '100%', borderRadius: 8, overflow: 'hidden' }}>
+      <div className="mb-4 position-relative" style={{ width: '100%', borderRadius: isMobile ? 0 : 8, overflow: 'hidden' }}>
         <div
           className="position-absolute top-0 start-0 w-100 h-100 d-flex align-items-center justify-content-center"
           style={{
             background: '#f8f9fa',
-            borderRadius: 8,
+            borderRadius: isMobile ? 0 : 8,
             opacity: imageLoaded ? 0 : 1,
             transition: 'opacity 0.3s ease',
             zIndex: 1,
@@ -179,7 +179,7 @@ export function ProductGallery() {
             height: 'auto',
             objectFit: 'cover',
             display: 'block',
-            borderRadius: 8,
+            borderRadius: isMobile ? 0 : 8,
             transition: 'opacity 0.3s ease',
             opacity: imageLoaded ? 1 : 0,
           }}

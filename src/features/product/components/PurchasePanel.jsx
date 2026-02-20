@@ -438,11 +438,11 @@ export function PurchasePanel() {
         </div>
       </div>
 
-      <div style={{ fontSize: 13 }}>
+      <div className="d-none d-md-block" style={{ fontSize: 13, paddingTop: 8, paddingBottom: 8 }}>
         <div className="fw-semibold" style={{ marginBottom: 4 }}>
           {t('product.availableIn')}:
         </div>
-        <div style={{ color: '#333' }}>
+        <div style={{ color: '#333', wordWrap: 'break-word', overflowWrap: 'break-word' }}>
           {t('product.nakheelMall')} - {t('product.location2')} - {t('product.location3')} - {t('product.location4')}
         </div>
       </div>

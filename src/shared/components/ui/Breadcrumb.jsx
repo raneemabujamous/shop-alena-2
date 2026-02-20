@@ -35,7 +35,7 @@ export function Breadcrumb({ items }) {
   const SeparatorIcon = IconChevronRight;
 
   return (
-    <nav aria-label="breadcrumb" className="mb-4">
+    <nav aria-label="breadcrumb" className="mb-4 d-none d-md-block">
       <ol 
         className="breadcrumb mb-0 d-flex align-items-center flex-wrap" 
         style={{ 
