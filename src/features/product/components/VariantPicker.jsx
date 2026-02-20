@@ -121,15 +121,18 @@ export function VariantPicker() {
   return (
     <div className="position-relative">
       {selectedVariantHero && (
-        <div className="mb-4 position-relative" style={{ width: '100%', borderRadius: 8, overflow: 'hidden' }}>
+        <div className="mb-4 position-relative" style={{ width: '100%', height: 500, borderRadius: 8, overflow: 'hidden', minHeight: 500, maxHeight: 500 }}>
           <img
             src={selectedVariantHero.src}
             alt={selectedVariantHero.alt || 'Selected variant'}
             style={{
               width: '100%',
-              height: 'auto',
+              height: '100%',
               objectFit: 'cover',
               display: 'block',
+              position: 'absolute',
+              top: 0,
+              left: 0,
             }}
           />
         </div>

@@ -74,9 +74,9 @@ function SegmentedSlider({ options, value, onChange }) {
   const activeIndex = Math.max(0, options.findIndex((o) => o.value === value));
   const count = options.length;
 
-  const THUMB_W = 44;
-  const THUMB_H = 20;
-  const DOT = 14;
+  const THUMB_W = 36;
+  const THUMB_H = 16;
+  const DOT = 10;
   const HIT = 28;
   const PAD = THUMB_W / 2;
 
@@ -113,6 +113,7 @@ function SegmentedSlider({ options, value, onChange }) {
         style={{
           height: 28,
           marginBottom: 10,
+          marginLeft: 25,
           userSelect: 'none',
         }}
       >
@@ -189,6 +190,7 @@ function SegmentedSlider({ options, value, onChange }) {
           height: 'auto',
           minHeight: 50,
           marginTop: 10,
+          marginLeft: 25,
           borderBottom: '1px solid #e6e6e6',
           paddingBottom: 10,
           overflow: 'visible',
